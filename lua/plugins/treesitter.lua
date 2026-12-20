@@ -6,6 +6,12 @@ local parsers = {
   "dockerfile", "latex", "bibtex",
   "lua", "bash", "markdown", "markdown_inline",
   "vim", "vimdoc", "query", "regex",
+  -- Highlighting only (no language server); you can open these without the language installed.
+  "go", "rust", "java", "kotlin", "c_sharp", "ruby", "php", "r", "julia", "perl",
+  "haskell", "scala", "zig", "objc", "fish", "awk", "jq",
+  "json5", "ini", "csv", "tsv", "graphql", "proto", "hcl", "terraform", "nix",
+  "diff", "git_config", "gitcommit", "gitignore", "git_rebase", "gitattributes",
+  "rst", "http", "ssh_config", "vue", "svelte", "comment",
 }
 
 return {
