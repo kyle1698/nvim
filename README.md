@@ -73,7 +73,7 @@ that returns a plugin spec.
    - The first time you open a code file, Mason installs the language servers in the background.
      Watch progress with `:Mason`.
 
-4. Ghostty: add this line to the Ghostty config
+4. This setup assumes [Ghostty](https://ghostty.org) as the terminal. Add this line to its config
    (`~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`) so Cmd+C reaches Neovim:
 
    ```
