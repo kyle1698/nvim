@@ -1,0 +1,2 @@
+WRN 2026-12-28T11:23:24.169 ?.5190     server_start:197: Failed to start server: operation not permitted: /tmp/claude-501/nvim.kylesearles/kqDBRW/nvim.5190.0
+WRN 2026-12-28T11:23:28.977 ?.5319     server_start:197: Failed to start server: operation not permitted: /tmp/claude-501/nvim.kylesearles/9K046N/nvim.5319.0

@@ -50,12 +50,9 @@ that returns a plugin spec.
 
 ## Setting up on a new machine
 
-1. Install Neovim and the external tools the config uses:
-
-   ```sh
-   brew install neovim node ripgrep fd tree-sitter-cli
-   xcode-select --install   # clangd (C/C++), sourcekit-lsp (Swift), make, cc
-   ```
+1. Put this folder at `~/.config/nvim` and run `./setup.sh`. It installs what's missing (Neovim and
+   the tools below, via Homebrew) and adds Ghostty's Cmd+C keybind (see [Clipboard](#clipboard)).
+   Safe to rerun.
 
    | Tool | Why |
    |---|---|
@@ -65,22 +62,11 @@ that returns a plugin spec.
    | `tree-sitter-cli` | Compiles the syntax-highlighting parsers |
    | Xcode command-line tools | `clangd`, `sourcekit-lsp`, and a C compiler for parsers / fzf-native |
 
-2. Put this folder at `~/.config/nvim`.
-
-3. Start `nvim`. On first launch:
+2. Start `nvim`. On first launch:
    - lazy.nvim installs itself and all plugins (pinned to `lazy-lock.json`).
    - nvim-treesitter downloads and compiles the parsers (takes a minute or two, runs in the background).
    - The first time you open a code file, Mason installs the language servers in the background.
      Watch progress with `:Mason`.
-
-4. This setup assumes [Ghostty](https://ghostty.org) as the terminal. Add this line to its config
-   (`~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`) so Cmd+C reaches Neovim:
-
-   ```
-   keybind = performable:super+c=copy_to_clipboard:mixed
-   ```
-
-   Reload Ghostty's config with Cmd+Shift+, (comma). See [Clipboard](#clipboard) for why.
 
 ---
 
@@ -357,8 +343,8 @@ Managed by lazy.nvim. Versions are pinned in `lazy-lock.json`. `:Lazy` shows the
   `node` on your `PATH`.
 - **Highlighting looks basic:** check `:Inspect` on a word. If it shows only `Syntax` groups and no
   `Treesitter` ones, the parser is missing; add it to `treesitter.lua`, or run `:TSInstall <lang>`.
-- **Cmd+C does nothing in Neovim:** make sure the Ghostty keybind above is in the Ghostty config and
-  the config was reloaded.
+- **Cmd+C does nothing in Neovim:** rerun `./setup.sh` (it adds the Ghostty keybind) and reload
+  Ghostty's config with Cmd+Shift+, (comma).
 - **LSP log** is at `~/.local/state/nvim/logs/lsp.log` (`:lua vim.cmd.edit(vim.lsp.log.get_filename())`).
   Many servers write routine info messages to stderr, which Neovim logs at `ERROR` level, so
   `ERROR` lines there aren't necessarily problems.
